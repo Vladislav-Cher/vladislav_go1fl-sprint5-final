@@ -8,6 +8,9 @@ type DataParser interface {
 }
 
 func Info(dataset []string, dp DataParser) {
+	if len(dataset) == 0 {
+		fmt.Println("нет данных")
+	}
 	for _, s := range dataset {
 		err := dp.Parse(s)
 		if err != nil {
